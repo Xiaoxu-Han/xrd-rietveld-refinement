@@ -1,0 +1,38 @@
+# ---------------------------------------------------------------------------
+# Private local configuration (never commit)
+# ---------------------------------------------------------------------------
+local_config.yaml
+custom_templates/
+local/
+.env
+.env.*
+*.secret
+
+# ---------------------------------------------------------------------------
+# Experimental data, projects, caches (block by default)
+# ---------------------------------------------------------------------------
+*.xy
+*.xye
+*.raw
+*.dat
+*.asc
+*.gpx
+*.bak
+*.cif
+*.instprm
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+
+# ---------------------------------------------------------------------------
+# examples/: block everything, then explicitly allow the official standard
+# ---------------------------------------------------------------------------
+examples/**
+!examples/README.md
+!examples/DATA_SOURCE.md
+!examples/LICENSE_GSAS-II.txt
+!examples/fluoroapatite/
+!examples/fluoroapatite/FAP.XRA
+!examples/fluoroapatite/FAP.cif
+!examples/fluoroapatite/INST_XRY.PRM

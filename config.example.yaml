@@ -1,0 +1,65 @@
+# Copy this file to local_config.yaml for local overrides.
+# local_config.yaml is git-ignored; never put unpublished data paths,
+# sample IDs, tokens, or credentials in the tracked config.example.yaml.
+
+instrument:
+  # null = auto-generate a Cu Kα .instprm next to the output project
+  instprm_path: null
+  lam1: 1.54056
+  lam2: 1.54439
+  polarization: 0.7
+  u: 2.0
+  v: -2.0
+  w: 50.0
+  shl: 0.002
+  radius_mm: 240.0
+
+# Optional local CIF search directories. Keep empty in the public template.
+cif_search_paths: []
+
+# Artifact handling. Public defaults are empty: put lab-specific W Lalpha,
+# Cu Kbeta, or sample-holder windows/peaks in local_config.yaml only.
+artifacts:
+  mask_windows: []        # e.g. [[20.5, 21.0], [21.7, 22.3]]
+  artifact_peaks: []      # e.g. [22.04, 31.28, 44.7]
+
+phase:
+  # Required for --kind generic or --kind r3c. Occupancy before normalization
+  # is host: 1 + host_slope*x and substituent: coefficient*x.
+  decoration: null
+  # Generic example (Na/K A site, Nb/Ta B site):
+  # decoration:
+  #   a_site:
+  #     host: Na
+  #     host_slope: -1.0
+  #     substituents: {K: 1.0}
+  #   b_site:
+  #     host: Nb
+  #     host_slope: -1.0
+  #     substituents: {Ta: 1.0}
+
+refinement:
+  bkg_terms: 20
+  o_uiso: 0.02
+  sh_order: 0
+  refine_size: false
+  rwp_max: 15.0
+  gof_max: 2.0
+  bragg_max: 20.0
+  adp_min: 0.0
+  occ_min: 0.0
+  occ_max: 1.2
+  shift_max: 0.2
+
+plot:
+  dpi: 400
+  format: tiff
+  spine_width: 1.6
+  tick_width: 1.4
+  tick_major: 5.5
+  tick_minor: 3.0
+  colors:
+    obs: "#08306b"
+    calc: "#d62728"
+    difference: "#6baed6"
+    bragg: ["#2ca02c", "#ff7f0e", "#9467bd", "#8c564b"]
